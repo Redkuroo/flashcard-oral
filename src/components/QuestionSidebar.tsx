@@ -8,10 +8,6 @@ const sections: { key: Difficulty; label: string; headerClass: string }[] = [
   { key: 'hard', label: 'Hard', headerClass: 'text-hard' },
 ]
 
-function truncate(text: string, max = 40) {
-  return text.length <= max ? text : `${text.slice(0, max).trim()}…`
-}
-
 interface QuestionSidebarProps {
   questionsByDifficulty: Record<Difficulty, FlashcardQuestion[]>
   activeQuestionId: number | null
@@ -86,22 +82,22 @@ export function QuestionSidebar({
                   : ''
 
                 const content = (
-                  <>
-                    <span className={`font-semibold ${textClass}`}>
-                      Q{question.id}
-                    </span>
-                    <span
-                      className={`ml-2 ${isPaper ? 'text-paper-subtle' : 'text-text-subtle'} ${textClass}`}
-                    >
-                      {truncate(question.question)}
-                    </span>
-                  </>
+                  <span
+                    className={`block h-2 w-full max-w-[120px] rounded-full ${
+                      isPaper ? 'bg-paper-border' : 'bg-border-subtle'
+                    } ${textClass}`}
+                    aria-hidden="true"
+                  />
                 )
 
                 if (routeMode) {
                   return (
                     <li key={question.id}>
-                      <Link to={`/question/${question.id}`} className={itemClass}>
+                      <Link
+                        to={`/question/${question.id}`}
+                        className={itemClass}
+                        aria-label={`Open ${label} question${isAnswered ? ', answered' : ''}`}
+                      >
                         {content}
                       </Link>
                     </li>
@@ -114,6 +110,7 @@ export function QuestionSidebar({
                       type="button"
                       onClick={() => onSelect?.(question.id)}
                       className={itemClass}
+                      aria-label={`Open ${label} question${isAnswered ? ', answered' : ''}`}
                     >
                       {content}
                     </button>
