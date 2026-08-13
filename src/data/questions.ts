@@ -13,7 +13,7 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 2,
     difficulty: 'easy',
     bonus: true,
-    question: '[Bonus] Give a 30-second impromptu intro about yourself for an oral panel.',
+    question: 'Give a 30-second impromptu intro about yourself for an oral panel.',
     answer:
       'Open with name and purpose, state two relevant strengths with brief evidence, and close with a clear, memorable final line.',
   },
@@ -41,7 +41,7 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 6,
     difficulty: 'easy',
     bonus: true,
-    question: '[Bonus] You have 60 seconds — explain a topic you know well to a beginner.',
+    question: 'You have 60 seconds — explain a topic you know well to a beginner.',
     answer:
       'Define the topic in one sentence, give two simple supporting points, use one concrete example, and end with a one-line summary.',
   },
@@ -63,7 +63,7 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 9,
     difficulty: 'easy',
     bonus: true,
-    question: '[Bonus] Recover smoothly after losing your train of thought mid-answer.',
+    question: 'Recover smoothly after losing your train of thought mid-answer.',
     answer:
       'Pause briefly, restate your main point, bridge with "the key idea is…," and continue from the last clear claim you made.',
   },
@@ -136,7 +136,7 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 19,
     difficulty: 'medium',
     bonus: true,
-    question: '[Bonus] Defend a position you disagree with for one minute (devil\'s advocate).',
+    question: 'Defend a position you disagree with for one minute (devil\'s advocate).',
     answer:
       'State the opposing thesis fairly, support it with two credible reasons, avoid sarcasm, and acknowledge the strongest counterpoint at the end.',
   },
@@ -158,7 +158,7 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 22,
     difficulty: 'medium',
     bonus: true,
-    question: '[Bonus] Summarize a complex idea in exactly three sentences under time pressure.',
+    question: 'Summarize a complex idea in exactly three sentences under time pressure.',
     answer:
       'Sentence 1: core claim. Sentence 2: most important support or mechanism. Sentence 3: implication or takeaway — no new ideas in the closing line.',
   },
