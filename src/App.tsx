@@ -16,7 +16,6 @@ function App() {
     goToQuestionId,
     goPrev,
     goNext,
-    reshuffle,
   } = useFlashcardSession()
 
   if (activeQuestion !== null && activeIndex !== null) {
@@ -41,7 +40,6 @@ function App() {
       questions={orderedQuestions}
       visitedIds={visitedIds}
       onOpen={openQuestion}
-      onShuffle={reshuffle}
     />
   )
 }

@@ -1,44 +1,13 @@
 import { useCallback, useMemo, useState } from 'react'
 import { QUESTIONS } from '../data/questions'
-import { shuffleArray } from '../lib/shuffle'
 import type { Difficulty, FlashcardQuestion } from '../types'
 
-const SESSION_KEY = 'flashcard-oral-order'
-
-function createInitialOrder(): number[] {
-  const stored = sessionStorage.getItem(SESSION_KEY)
-  if (stored) {
-    try {
-      const parsed = JSON.parse(stored) as number[]
-      if (parsed.length === QUESTIONS.length) return parsed
-    } catch {
-      sessionStorage.removeItem(SESSION_KEY)
-    }
-  }
-
-  const order = shuffleArray(QUESTIONS.map((q) => q.id))
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(order))
-  return order
-}
-
 export function useFlashcardSession() {
-  const [order, setOrder] = useState<number[]>(() => createInitialOrder())
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [visitedIds, setVisitedIds] = useState<Set<number>>(() => new Set())
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
-  const questionMap = useMemo(
-    () => new Map(QUESTIONS.map((q) => [q.id, q])),
-    [],
-  )
-
-  const orderedQuestions = useMemo(
-    () =>
-      order
-        .map((id) => questionMap.get(id))
-        .filter((q): q is FlashcardQuestion => q !== undefined),
-    [order, questionMap],
-  )
+  const orderedQuestions = QUESTIONS
 
   const questionsByDifficulty = useMemo(() => {
     const groups: Record<Difficulty, FlashcardQuestion[]> = {
@@ -73,11 +42,11 @@ export function useFlashcardSession() {
 
   const goToQuestionId = useCallback(
     (id: number) => {
-      const index = order.indexOf(id)
-      if (index === -1) return
+      const index = id - 1
+      if (index < 0 || index >= orderedQuestions.length) return
       openQuestion(index)
     },
-    [openQuestion, order],
+    [openQuestion, orderedQuestions.length],
   )
 
   const goPrev = useCallback(() => {
@@ -106,15 +75,6 @@ export function useFlashcardSession() {
     })
   }, [orderedQuestions])
 
-  const reshuffle = useCallback(() => {
-    const nextOrder = shuffleArray(QUESTIONS.map((q) => q.id))
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(nextOrder))
-    setOrder(nextOrder)
-    setActiveIndex(null)
-    setVisitedIds(new Set())
-    setSidebarOpen(false)
-  }, [])
-
   return {
     orderedQuestions,
     questionsByDifficulty,
@@ -128,6 +88,5 @@ export function useFlashcardSession() {
     goToQuestionId,
     goPrev,
     goNext,
-    reshuffle,
   }
 }
