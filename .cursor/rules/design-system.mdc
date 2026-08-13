@@ -1,0 +1,25 @@
+---
+description: Flashcard Oral design system — black OLED theme, bento grid, study split view
+globs: src/**/*.{tsx,ts,css}
+alwaysApply: false
+---
+
+# Design System
+
+Before implementing or modifying UI, read:
+
+1. **Master:** `.cursor/design-system/MASTER.md`
+2. **Page override (if applicable):**
+   - Grid view → `.cursor/design-system/pages/grid.md`
+   - Study/split view → `.cursor/design-system/pages/study.md`
+
+## Quick Reference
+
+- **Theme:** Dark Mode (OLED) — background `#000000`, surfaces `#121212`
+- **Layout:** Bento Box Grid (45 tiles) + Dimensional Layering (study split)
+- **Fonts:** Poppins (headings) + Open Sans (body)
+- **Difficulty:** Easy `#22C55E` · Medium `#F59E0B` · Hard `#EF4444`
+- **Icons:** Lucide only — no emoji icons
+- **Motion:** 150–250ms, no layout-shifting scale hovers
+
+Page-specific rules override the Master file.
