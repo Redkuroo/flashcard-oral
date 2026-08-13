@@ -8,6 +8,10 @@ const sections: { key: Difficulty; label: string; headerClass: string }[] = [
   { key: 'hard', label: 'Hard', headerClass: 'text-hard' },
 ]
 
+function truncate(text: string, max = 40) {
+  return text.length <= max ? text : `${text.slice(0, max).trim()}…`
+}
+
 interface QuestionSidebarProps {
   questionsByDifficulty: Record<Difficulty, FlashcardQuestion[]>
   activeQuestionId: number | null
@@ -83,11 +87,10 @@ export function QuestionSidebar({
 
                 const content = (
                   <span
-                    className={`block h-2 w-full max-w-[120px] rounded-full ${
-                      isPaper ? 'bg-paper-border' : 'bg-border-subtle'
-                    } ${textClass}`}
-                    aria-hidden="true"
-                  />
+                    className={`${isPaper ? 'text-paper-subtle' : 'text-text-subtle'} ${textClass}`}
+                  >
+                    {truncate(question.question)}
+                  </span>
                 )
 
                 if (routeMode) {
@@ -96,7 +99,7 @@ export function QuestionSidebar({
                       <Link
                         to={`/question/${question.id}`}
                         className={itemClass}
-                        aria-label={`Open ${label} question${isAnswered ? ', answered' : ''}`}
+                        aria-label={truncate(question.question, 80)}
                       >
                         {content}
                       </Link>
@@ -110,7 +113,7 @@ export function QuestionSidebar({
                       type="button"
                       onClick={() => onSelect?.(question.id)}
                       className={itemClass}
-                      aria-label={`Open ${label} question${isAnswered ? ', answered' : ''}`}
+                      aria-label={truncate(question.question, 80)}
                     >
                       {content}
                     </button>
