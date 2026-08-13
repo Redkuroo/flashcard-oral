@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { playBonusTapSound, playTapSound } from '../lib/playTapSound'
 import type { FlashcardQuestion } from '../types'
 import { FlashcardTile } from './FlashcardTile'
 
@@ -16,6 +17,9 @@ export function GridView({ questions, visitedIds }: GridViewProps) {
             key={question.id}
             to={`/question/${question.id}`}
             className="block"
+            onClick={() =>
+              question.bonus ? playBonusTapSound() : playTapSound()
+            }
           >
             <FlashcardTile
               displayNumber={question.id}
