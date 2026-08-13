@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Difficulty, FlashcardQuestion } from '../types'
 
 const sections: { key: Difficulty; label: string; headerClass: string }[] = [
@@ -13,23 +14,27 @@ function truncate(text: string, max = 40) {
 interface QuestionSidebarProps {
   questionsByDifficulty: Record<Difficulty, FlashcardQuestion[]>
   activeQuestionId: number | null
-  onSelect: (id: number) => void
+  routeMode?: boolean
+  onSelect?: (id: number) => void
   variant?: 'dark' | 'paper'
+  className?: string
 }
 
 export function QuestionSidebar({
   questionsByDifficulty,
   activeQuestionId,
+  routeMode = false,
   onSelect,
   variant = 'dark',
+  className = '',
 }: QuestionSidebarProps) {
   const isPaper = variant === 'paper'
 
   return (
     <aside
       className={`flex h-full flex-col overflow-hidden ${
-        isPaper ? 'bg-paper text-paper-text' : 'bg-surface shadow-lg'
-      }`}
+        isPaper ? 'bg-paper text-paper-text' : 'bg-surface'
+      } ${className}`}
     >
       <div
         className={`px-6 py-4 ${isPaper ? 'border-b border-paper-border' : 'border-b border-border'}`}
@@ -64,20 +69,40 @@ export function QuestionSidebar({
             <ul>
               {questionsByDifficulty[key].map((question) => {
                 const isActive = question.id === activeQuestionId
+                const itemClass = `block w-full cursor-pointer border-l-[3px] px-6 py-2.5 text-left text-sm transition-[background-color,border-color,color] duration-150 ${
+                  isActive
+                    ? isPaper
+                      ? 'border-l-accent-glow bg-paper-warm text-paper-text'
+                      : 'border-l-accent-glow bg-surface-raised text-text'
+                    : isPaper
+                      ? 'border-l-transparent text-paper-muted hover:bg-paper-warm hover:text-paper-text'
+                      : 'border-l-transparent text-text-muted hover:bg-surface-raised hover:text-text'
+                }`
+
+                if (routeMode) {
+                  return (
+                    <li key={question.id}>
+                      <Link
+                        to={`/question/${question.id}`}
+                        className={itemClass}
+                      >
+                        <span className="font-semibold">Q{question.id}</span>
+                        <span
+                          className={`ml-2 ${isPaper ? 'text-paper-subtle' : 'text-text-subtle'}`}
+                        >
+                          {truncate(question.question)}
+                        </span>
+                      </Link>
+                    </li>
+                  )
+                }
+
                 return (
                   <li key={question.id}>
                     <button
                       type="button"
-                      onClick={() => onSelect(question.id)}
-                      className={`block w-full cursor-pointer border-l-[3px] px-6 py-2.5 text-left text-sm transition-[background-color,border-color,color] duration-150 ${
-                        isActive
-                          ? isPaper
-                            ? 'border-l-accent-glow bg-paper-warm text-paper-text'
-                            : 'border-l-accent-glow bg-surface-raised text-text'
-                          : isPaper
-                            ? 'border-l-transparent text-paper-muted hover:bg-paper-warm hover:text-paper-text'
-                            : 'border-l-transparent text-text-muted hover:bg-surface-raised hover:text-text'
-                      }`}
+                      onClick={() => onSelect?.(question.id)}
+                      className={itemClass}
                     >
                       <span className="font-semibold">Q{question.id}</span>
                       <span

@@ -1,46 +1,19 @@
-import { useFlashcardSession } from './hooks/useFlashcardSession'
-import { GridView } from './components/GridView'
-import { StudyView } from './components/StudyView'
+import { Route, Routes } from 'react-router-dom'
+import { VisitedProvider } from './context/VisitedContext'
+import { AppLayout } from './layouts/AppLayout'
+import { GridPage } from './pages/GridPage'
+import { StudyPage } from './pages/StudyPage'
 
 function App() {
-  const {
-    orderedQuestions,
-    questionsByDifficulty,
-    activeIndex,
-    activeQuestion,
-    visitedIds,
-    sidebarOpen,
-    setSidebarOpen,
-    openQuestion,
-    closeStudy,
-    goToQuestionId,
-    goPrev,
-    goNext,
-  } = useFlashcardSession()
-
-  if (activeQuestion !== null && activeIndex !== null) {
-    return (
-      <StudyView
-        question={activeQuestion}
-        activeIndex={activeIndex}
-        total={orderedQuestions.length}
-        questionsByDifficulty={questionsByDifficulty}
-        sidebarOpen={sidebarOpen}
-        onSidebarOpenChange={setSidebarOpen}
-        onClose={closeStudy}
-        onSelectQuestion={goToQuestionId}
-        onPrev={goPrev}
-        onNext={goNext}
-      />
-    )
-  }
-
   return (
-    <GridView
-      questions={orderedQuestions}
-      visitedIds={visitedIds}
-      onOpen={openQuestion}
-    />
+    <VisitedProvider>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<GridPage />} />
+          <Route path="/question/:id" element={<StudyPage />} />
+        </Route>
+      </Routes>
+    </VisitedProvider>
   )
 }
 
