@@ -1,0 +1,43 @@
+import { useMemo } from 'react'
+import { useVisited } from '../context/VisitedContext'
+import { getQuestionsByDifficulty } from '../lib/questions'
+import type { Difficulty } from '../types'
+
+const stats: { key: Difficulty; label: string; colorClass: string }[] = [
+  { key: 'easy', label: 'Easy', colorClass: 'text-easy' },
+  { key: 'medium', label: 'Medium', colorClass: 'text-medium' },
+  { key: 'hard', label: 'Hard', colorClass: 'text-hard' },
+]
+
+export function AppHeader() {
+  const { visitedIds } = useVisited()
+  const questionsByDifficulty = useMemo(() => getQuestionsByDifficulty(), [])
+
+  return (
+    <header className="shrink-0 border-b border-border px-4 py-4 md:px-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="font-heading text-xl font-semibold tracking-tight text-text md:text-2xl">
+          Flashcard Oral
+        </h1>
+
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {stats.map(({ key, label, colorClass }) => {
+            const total = questionsByDifficulty[key].length
+            const opened = questionsByDifficulty[key].filter((q) =>
+              visitedIds.has(q.id),
+            ).length
+
+            return (
+              <p key={key} className="tabular-nums">
+                <span className={`font-semibold ${colorClass}`}>{label}</span>
+                <span className="ml-1.5 text-text-muted">
+                  {opened}/{total}
+                </span>
+              </p>
+            )
+          })}
+        </div>
+      </div>
+    </header>
+  )
+}
