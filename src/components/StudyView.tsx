@@ -65,12 +65,9 @@ export function StudyView({
               </div>
 
               {isBonus ? (
-                <div className="flex flex-1 flex-col items-center justify-center text-center">
-                  <p className="font-heading text-2xl font-semibold leading-snug text-bonus md:text-3xl">
+                <div className="flex flex-1 flex-col items-center justify-center px-2 text-center">
+                  <p className="font-heading text-lg font-semibold leading-relaxed text-bonus md:text-xl">
                     {question.question}
-                  </p>
-                  <p className="mt-4 text-sm text-paper-muted">
-                    No question here — just luck.
                   </p>
                 </div>
               ) : (

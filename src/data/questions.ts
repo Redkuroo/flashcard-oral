@@ -40,7 +40,8 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 6,
     difficulty: 'easy',
     bonus: true,
-    question: 'Jackpot! The gods helped you today.',
+    question:
+      'The oral gods took mercy on your worthless soul. Swallow your relief and drag your useless ass out of here.',
     answer: '',
   },
   {
@@ -61,15 +62,17 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 9,
     difficulty: 'easy',
     bonus: true,
-    question: 'No question. You picked a free pass.',
+    question:
+      'Zero questions asked, which is fantastic considering you didn\'t have a single intelligent answer ready. Take the free pass and shut up.',
     answer: '',
   },
   {
     id: 10,
     difficulty: 'easy',
-    question: 'Why is preparation important for oral exams?',
-    answer:
-      'Preparation reduces anxiety, improves recall, and helps you structure answers even when questions are unexpected.',
+    bonus: true,
+    question:
+      'Lucky draw! Not like your lazy ass actually prepped for this anyway.',
+    answer: '',
   },
   {
     id: 11,
@@ -118,9 +121,10 @@ export const QUESTIONS: FlashcardQuestion[] = [
   {
     id: 17,
     difficulty: 'medium',
-    question: 'Explain the difference between summarizing and synthesizing.',
-    answer:
-      'Summarizing restates key ideas concisely; synthesizing combines multiple ideas to form a new, integrated insight.',
+    bonus: true,
+    question:
+      'the universe took one look at your pathetic face and took pity. No oral for you today, dodge artist.',
+    answer: '',
   },
   {
     id: 18,
@@ -133,7 +137,8 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 19,
     difficulty: 'medium',
     bonus: true,
-    question: 'Plot armor unlocked. Go touch grass, you earned it.',
+    question:
+      'Thickest plot armor in history. How a side-character like you survived this is a medical anomaly. Get out of here and touch grass.',
     answer: '',
   },
   {
@@ -154,7 +159,8 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 22,
     difficulty: 'medium',
     bonus: true,
-    question: 'Certified lucky bastard. No oral for this one.',
+    question:
+      'Certified horseshoe-up-the-ass bastard. No oral today—now scramble before someone notices the mistake and calls you back up.',
     answer: '',
   },
   {
@@ -234,10 +240,10 @@ export const QUESTIONS: FlashcardQuestion[] = [
   {
     id: 33,
     difficulty: 'hard',
+    bonus: true,
     question:
-      'Analyze how cognitive load affects spoken performance under time pressure.',
-    answer:
-      'Time pressure increases working-memory demand, which can reduce fluency and accuracy; simplified structure and practiced patterns reduce load.',
+      'You just glitched the entire matrix, you lucky bastard. God clearly plays favorites, and it makes zero sense that it\'s you.',
+    answer: '',
   },
   {
     id: 34,
@@ -322,17 +328,17 @@ export const QUESTIONS: FlashcardQuestion[] = [
   {
     id: 44,
     difficulty: 'hard',
+    bonus: true,
     question:
-      'How can feedback from mock oral sessions be converted into measurable improvement?',
-    answer:
-      'Track recurring issues (structure, pacing, evidence use), set specific targets, rehearse with timers, and re-test the same question types.',
+      'Statistically, your dumb ass should have been utterly destroyed. Go celebrate your totally unearned, mathematically offensive miracle.',
+    answer: '',
   },
   {
     id: 45,
     difficulty: 'hard',
+    bonus: true,
     question:
-      'Propose a method for prioritizing questions during a cumulative oral review of 45 topics.',
-    answer:
-      'Rank topics by weakness and exam weight, cycle through weak areas first, interleave difficulty levels, and revisit missed items in spaced intervals.',
+      'so you chooses the Last card and your talentless ass pulls it off again? Absolutely infuriating. Piss off and go enjoy your win, you bastard.',
+    answer: '',
   },
 ]

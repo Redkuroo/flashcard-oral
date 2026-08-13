@@ -4,7 +4,7 @@ import { shuffleArray } from './shuffle'
 
 export const TOTAL_QUESTIONS = QUESTIONS.length
 
-const LIST_ORDER_KEY = 'flashcard-oral-list-order-v2'
+const LIST_ORDER_KEY = 'flashcard-oral-list-order-v3'
 
 export interface SidebarQuestionGroups {
   byDifficulty: Record<Difficulty, FlashcardQuestion[]>
