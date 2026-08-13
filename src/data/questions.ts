@@ -13,9 +13,8 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 2,
     difficulty: 'easy',
     bonus: true,
-    question: 'Give a 30-second impromptu intro about yourself for an oral panel.',
-    answer:
-      'Open with name and purpose, state two relevant strengths with brief evidence, and close with a clear, memorable final line.',
+    question: 'You are f***ing lucky!',
+    answer: '',
   },
   {
     id: 3,
@@ -41,9 +40,8 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 6,
     difficulty: 'easy',
     bonus: true,
-    question: 'You have 60 seconds — explain a topic you know well to a beginner.',
-    answer:
-      'Define the topic in one sentence, give two simple supporting points, use one concrete example, and end with a one-line summary.',
+    question: 'Jackpot! The gods helped you today.',
+    answer: '',
   },
   {
     id: 7,
@@ -63,9 +61,8 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 9,
     difficulty: 'easy',
     bonus: true,
-    question: 'Recover smoothly after losing your train of thought mid-answer.',
-    answer:
-      'Pause briefly, restate your main point, bridge with "the key idea is…," and continue from the last clear claim you made.',
+    question: 'No question. You picked a free pass.',
+    answer: '',
   },
   {
     id: 10,
@@ -136,9 +133,8 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 19,
     difficulty: 'medium',
     bonus: true,
-    question: 'Defend a position you disagree with for one minute (devil\'s advocate).',
-    answer:
-      'State the opposing thesis fairly, support it with two credible reasons, avoid sarcasm, and acknowledge the strongest counterpoint at the end.',
+    question: 'Plot armor unlocked. Go touch grass, you earned it.',
+    answer: '',
   },
   {
     id: 20,
@@ -158,9 +154,8 @@ export const QUESTIONS: FlashcardQuestion[] = [
     id: 22,
     difficulty: 'medium',
     bonus: true,
-    question: 'Summarize a complex idea in exactly three sentences under time pressure.',
-    answer:
-      'Sentence 1: core claim. Sentence 2: most important support or mechanism. Sentence 3: implication or takeaway — no new ideas in the closing line.',
+    question: 'Certified lucky bastard. No oral for this one.',
+    answer: '',
   },
   {
     id: 23,

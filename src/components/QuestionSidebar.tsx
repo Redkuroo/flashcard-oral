@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useVisited } from '../context/VisitedContext'
+import type { SidebarQuestionGroups } from '../lib/questions'
 import type { Difficulty, FlashcardQuestion } from '../types'
 
 const sections: { key: Difficulty; label: string; headerClass: string }[] = [
@@ -13,7 +14,7 @@ function truncate(text: string, max = 40) {
 }
 
 interface QuestionSidebarProps {
-  questionsByDifficulty: Record<Difficulty, FlashcardQuestion[]>
+  sidebarQuestions: SidebarQuestionGroups
   activeQuestionId: number | null
   routeMode?: boolean
   onSelect?: (id: number) => void
@@ -21,8 +22,88 @@ interface QuestionSidebarProps {
   className?: string
 }
 
+function QuestionListItems({
+  questions,
+  activeQuestionId,
+  routeMode,
+  onSelect,
+  isPaper,
+  answeredIds,
+}: {
+  questions: FlashcardQuestion[]
+  activeQuestionId: number | null
+  routeMode: boolean
+  onSelect?: (id: number) => void
+  isPaper: boolean
+  answeredIds: Set<number>
+}) {
+  return (
+    <>
+      {questions.map((question) => {
+        const isActive = question.id === activeQuestionId
+        const isAnswered = answeredIds.has(question.id)
+        const itemClass = `block w-full cursor-pointer border-l-[3px] px-6 py-2.5 text-left text-sm transition-[background-color,border-color,color] duration-150 ${
+          isActive
+            ? isPaper
+              ? 'border-l-accent-glow bg-paper-warm text-paper-text'
+              : 'border-l-accent-glow bg-surface-raised text-text'
+            : isPaper
+              ? 'border-l-transparent text-paper-muted hover:bg-paper-warm hover:text-paper-text'
+              : 'border-l-transparent text-text-muted hover:bg-surface-raised hover:text-text'
+        }`
+        const textClass = isAnswered
+          ? 'line-through decoration-text-subtle decoration-1 opacity-50'
+          : ''
+
+        const content = (
+          <span
+            className={`${isPaper ? 'text-paper-subtle' : 'text-text-subtle'} ${textClass}`}
+          >
+            {question.bonus ? 'Feeling lucky…' : truncate(question.question)}
+          </span>
+        )
+
+        if (routeMode) {
+          return (
+            <li key={question.id}>
+              <Link
+                to={`/question/${question.id}`}
+                className={itemClass}
+                aria-label={
+                  question.bonus
+                    ? 'Open bonus card'
+                    : truncate(question.question, 80)
+                }
+              >
+                {content}
+              </Link>
+            </li>
+          )
+        }
+
+        return (
+          <li key={question.id}>
+            <button
+              type="button"
+              onClick={() => onSelect?.(question.id)}
+              className={itemClass}
+              aria-label={
+                question.bonus
+                  ? 'Open bonus card'
+                  : truncate(question.question, 80)
+              }
+            >
+              {content}
+            </button>
+          </li>
+        )
+      })}
+    </>
+  )
+}
+
 export function QuestionSidebar({
-  questionsByDifficulty,
+  sidebarQuestions,
   activeQuestionId,
   routeMode = false,
   onSelect,
@@ -31,6 +112,7 @@ export function QuestionSidebar({
 }: QuestionSidebarProps) {
   const { answeredIds } = useVisited()
   const isPaper = variant === 'paper'
+  const { byDifficulty, bonus } = sidebarQuestions
 
   return (
     <aside
@@ -51,7 +133,7 @@ export function QuestionSidebar({
         <p
           className={`mt-1 text-xs ${isPaper ? 'text-paper-subtle' : 'text-text-subtle'}`}
         >
-          Grouped by difficulty
+          Shuffled · bonus cards listed separately
         </p>
       </div>
 
@@ -69,60 +151,37 @@ export function QuestionSidebar({
               {label}
             </h3>
             <ul>
-              {questionsByDifficulty[key].map((question) => {
-                const isActive = question.id === activeQuestionId
-                const isAnswered = answeredIds.has(question.id)
-                const itemClass = `block w-full cursor-pointer border-l-[3px] px-6 py-2.5 text-left text-sm transition-[background-color,border-color,color] duration-150 ${
-                  isActive
-                    ? isPaper
-                      ? 'border-l-accent-glow bg-paper-warm text-paper-text'
-                      : 'border-l-accent-glow bg-surface-raised text-text'
-                    : isPaper
-                      ? 'border-l-transparent text-paper-muted hover:bg-paper-warm hover:text-paper-text'
-                      : 'border-l-transparent text-text-muted hover:bg-surface-raised hover:text-text'
-                }`
-                const textClass = isAnswered
-                  ? 'line-through decoration-text-subtle decoration-1 opacity-50'
-                  : ''
-
-                const content = (
-                  <span
-                    className={`${isPaper ? 'text-paper-subtle' : 'text-text-subtle'} ${textClass}`}
-                  >
-                    {truncate(question.question)}
-                  </span>
-                )
-
-                if (routeMode) {
-                  return (
-                    <li key={question.id}>
-                      <Link
-                        to={`/question/${question.id}`}
-                        className={itemClass}
-                        aria-label={truncate(question.question, 80)}
-                      >
-                        {content}
-                      </Link>
-                    </li>
-                  )
-                }
-
-                return (
-                  <li key={question.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSelect?.(question.id)}
-                      className={itemClass}
-                      aria-label={truncate(question.question, 80)}
-                    >
-                      {content}
-                    </button>
-                  </li>
-                )
-              })}
+              <QuestionListItems
+                questions={byDifficulty[key]}
+                activeQuestionId={activeQuestionId}
+                routeMode={routeMode}
+                onSelect={onSelect}
+                isPaper={isPaper}
+                answeredIds={answeredIds}
+              />
             </ul>
           </section>
         ))}
+
+        <section className={isPaper ? 'border-b border-paper-border' : 'border-b border-border'}>
+          <h3
+            className={`border-b px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-bonus ${
+              isPaper ? 'border-paper-border' : 'border-border'
+            }`}
+          >
+            Bonus
+          </h3>
+          <ul>
+            <QuestionListItems
+              questions={bonus}
+              activeQuestionId={activeQuestionId}
+              routeMode={routeMode}
+              onSelect={onSelect}
+              isPaper={isPaper}
+              answeredIds={answeredIds}
+            />
+          </ul>
+        </section>
       </div>
     </aside>
   )

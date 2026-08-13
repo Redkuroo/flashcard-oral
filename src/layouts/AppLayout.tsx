@@ -1,12 +1,12 @@
 import { Outlet, useParams } from 'react-router-dom'
 import { AppHeader } from '../components/AppHeader'
 import { QuestionSidebar } from '../components/QuestionSidebar'
-import { getQuestionsByDifficulty } from '../lib/questions'
+import { getShuffledSidebarQuestions } from '../lib/questions'
 
 export function AppLayout() {
   const { id } = useParams()
   const activeQuestionId = id ? Number(id) : null
-  const questionsByDifficulty = getQuestionsByDifficulty()
+  const sidebarQuestions = getShuffledSidebarQuestions()
 
   return (
     <div className="flex min-h-svh flex-col bg-bg">
@@ -19,7 +19,7 @@ export function AppLayout() {
 
         <aside className="sticky top-0 h-full min-h-0 w-[min(42vw,320px)] shrink-0 border-l border-border sm:w-sidebar">
           <QuestionSidebar
-            questionsByDifficulty={questionsByDifficulty}
+            sidebarQuestions={sidebarQuestions}
             activeQuestionId={activeQuestionId}
             routeMode
           />

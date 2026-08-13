@@ -24,10 +24,17 @@ export function StudyView({
 }: StudyViewProps) {
   const { markAnswered } = useVisited()
   const [answerVisible, setAnswerVisible] = useState(false)
+  const isBonus = question.bonus === true
 
   useEffect(() => {
     setAnswerVisible(false)
   }, [question.id])
+
+  useEffect(() => {
+    if (isBonus) {
+      markAnswered(question.id)
+    }
+  }, [isBonus, markAnswered, question.id])
 
   const revealAnswer = () => {
     setAnswerVisible(true)
@@ -45,34 +52,52 @@ export function StudyView({
           <div className="bifold bifold--full bifold--single rounded-lg bg-paper shadow-paper-lg">
             <div className="flex min-h-[420px] flex-col p-6 md:min-h-[520px] md:p-8">
               <div className="mb-5 flex flex-wrap items-center gap-2">
-                <DifficultyBadge difficulty={question.difficulty} />
-                {question.bonus && <BonusBadge />}
-                <span className="ml-auto text-sm text-paper-subtle">
-                  Q{question.id}
-                </span>
+                {isBonus ? (
+                  <BonusBadge />
+                ) : (
+                  <>
+                    <DifficultyBadge difficulty={question.difficulty} />
+                    <span className="ml-auto text-sm text-paper-subtle">
+                      Q{question.id}
+                    </span>
+                  </>
+                )}
               </div>
 
-              <h1 className="font-heading text-xl font-medium leading-snug text-paper-text md:text-2xl">
-                {question.question}
-              </h1>
-
-              {answerVisible ? (
-                <div className="mt-6 border-t border-paper-border pt-6">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-paper-muted">
-                    Answer
+              {isBonus ? (
+                <div className="flex flex-1 flex-col items-center justify-center text-center">
+                  <p className="font-heading text-2xl font-semibold leading-snug text-bonus md:text-3xl">
+                    {question.question}
                   </p>
-                  <p className="font-body text-base leading-relaxed text-paper-muted md:text-lg">
-                    {question.answer}
+                  <p className="mt-4 text-sm text-paper-muted">
+                    No question here — just luck.
                   </p>
                 </div>
               ) : (
-                <button
-                  type="button"
-                  onClick={revealAnswer}
-                  className="mt-8 w-fit cursor-pointer rounded-sm bg-paper-text px-5 py-2.5 text-sm font-semibold text-paper transition-opacity duration-150 hover:opacity-90"
-                >
-                  Reveal Answer
-                </button>
+                <>
+                  <h1 className="font-heading text-xl font-medium leading-snug text-paper-text md:text-2xl">
+                    {question.question}
+                  </h1>
+
+                  {answerVisible ? (
+                    <div className="mt-6 border-t border-paper-border pt-6">
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-paper-muted">
+                        Answer
+                      </p>
+                      <p className="font-body text-base leading-relaxed text-paper-muted md:text-lg">
+                        {question.answer}
+                      </p>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={revealAnswer}
+                      className="mt-8 w-fit cursor-pointer rounded-sm bg-paper-text px-5 py-2.5 text-sm font-semibold text-paper transition-opacity duration-150 hover:opacity-90"
+                    >
+                      Reveal Answer
+                    </button>
+                  )}
+                </>
               )}
 
               <div className="mt-auto flex items-center justify-between gap-4 pt-8">
