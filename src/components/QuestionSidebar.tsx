@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useVisited } from '../context/VisitedContext'
 import type { Difficulty, FlashcardQuestion } from '../types'
 
 const sections: { key: Difficulty; label: string; headerClass: string }[] = [
@@ -28,6 +29,7 @@ export function QuestionSidebar({
   variant = 'dark',
   className = '',
 }: QuestionSidebarProps) {
+  const { answeredIds } = useVisited()
   const isPaper = variant === 'paper'
 
   return (
@@ -69,6 +71,7 @@ export function QuestionSidebar({
             <ul>
               {questionsByDifficulty[key].map((question) => {
                 const isActive = question.id === activeQuestionId
+                const isAnswered = answeredIds.has(question.id)
                 const itemClass = `block w-full cursor-pointer border-l-[3px] px-6 py-2.5 text-left text-sm transition-[background-color,border-color,color] duration-150 ${
                   isActive
                     ? isPaper
@@ -78,20 +81,28 @@ export function QuestionSidebar({
                       ? 'border-l-transparent text-paper-muted hover:bg-paper-warm hover:text-paper-text'
                       : 'border-l-transparent text-text-muted hover:bg-surface-raised hover:text-text'
                 }`
+                const textClass = isAnswered
+                  ? 'line-through decoration-text-subtle decoration-1 opacity-50'
+                  : ''
+
+                const content = (
+                  <>
+                    <span className={`font-semibold ${textClass}`}>
+                      Q{question.id}
+                    </span>
+                    <span
+                      className={`ml-2 ${isPaper ? 'text-paper-subtle' : 'text-text-subtle'} ${textClass}`}
+                    >
+                      {truncate(question.question)}
+                    </span>
+                  </>
+                )
 
                 if (routeMode) {
                   return (
                     <li key={question.id}>
-                      <Link
-                        to={`/question/${question.id}`}
-                        className={itemClass}
-                      >
-                        <span className="font-semibold">Q{question.id}</span>
-                        <span
-                          className={`ml-2 ${isPaper ? 'text-paper-subtle' : 'text-text-subtle'}`}
-                        >
-                          {truncate(question.question)}
-                        </span>
+                      <Link to={`/question/${question.id}`} className={itemClass}>
+                        {content}
                       </Link>
                     </li>
                   )
@@ -104,12 +115,7 @@ export function QuestionSidebar({
                       onClick={() => onSelect?.(question.id)}
                       className={itemClass}
                     >
-                      <span className="font-semibold">Q{question.id}</span>
-                      <span
-                        className={`ml-2 ${isPaper ? 'text-paper-subtle' : 'text-text-subtle'}`}
-                      >
-                        {truncate(question.question)}
-                      </span>
+                      {content}
                     </button>
                   </li>
                 )

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useVisited } from '../context/VisitedContext'
 import type { FlashcardQuestion } from '../types'
 import { DifficultyBadge } from './DifficultyBadge'
 
@@ -20,11 +21,17 @@ export function StudyView({
   onNext,
   backTo,
 }: StudyViewProps) {
+  const { markAnswered } = useVisited()
   const [answerVisible, setAnswerVisible] = useState(false)
 
   useEffect(() => {
     setAnswerVisible(false)
   }, [question.id])
+
+  const revealAnswer = () => {
+    setAnswerVisible(true)
+    markAnswered(question.id)
+  }
 
   return (
     <div className="flex min-h-svh flex-col md:min-h-0">
@@ -57,7 +64,7 @@ export function StudyView({
               ) : (
                 <button
                   type="button"
-                  onClick={() => setAnswerVisible(true)}
+                  onClick={revealAnswer}
                   className="mt-8 w-fit cursor-pointer rounded-sm bg-paper-text px-5 py-2.5 text-sm font-semibold text-paper transition-opacity duration-150 hover:opacity-90"
                 >
                   Reveal Answer

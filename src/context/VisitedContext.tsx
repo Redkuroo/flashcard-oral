@@ -9,21 +9,28 @@ import {
 
 interface VisitedContextValue {
   visitedIds: Set<number>
+  answeredIds: Set<number>
   markVisited: (id: number) => void
+  markAnswered: (id: number) => void
 }
 
 const VisitedContext = createContext<VisitedContextValue | null>(null)
 
 export function VisitedProvider({ children }: { children: ReactNode }) {
   const [visitedIds, setVisitedIds] = useState<Set<number>>(() => new Set())
+  const [answeredIds, setAnsweredIds] = useState<Set<number>>(() => new Set())
 
   const markVisited = useCallback((id: number) => {
     setVisitedIds((prev) => new Set(prev).add(id))
   }, [])
 
+  const markAnswered = useCallback((id: number) => {
+    setAnsweredIds((prev) => new Set(prev).add(id))
+  }, [])
+
   const value = useMemo(
-    () => ({ visitedIds, markVisited }),
-    [visitedIds, markVisited],
+    () => ({ visitedIds, answeredIds, markVisited, markAnswered }),
+    [visitedIds, answeredIds, markVisited, markAnswered],
   )
 
   return (
