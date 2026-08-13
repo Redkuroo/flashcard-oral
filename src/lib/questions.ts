@@ -23,3 +23,7 @@ export function getQuestionsByDifficulty(): Record<
 
   return groups
 }
+
+export function getBonusQuestions(): FlashcardQuestion[] {
+  return QUESTIONS.filter((q) => q.bonus)
+}

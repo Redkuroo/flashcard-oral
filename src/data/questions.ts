@@ -12,8 +12,10 @@ export const QUESTIONS: FlashcardQuestion[] = [
   {
     id: 2,
     difficulty: 'easy',
-    question: 'Name three qualities of effective spoken communication.',
-    answer: 'Clarity, confidence, and conciseness.',
+    bonus: true,
+    question: '[Bonus] Give a 30-second impromptu intro about yourself for an oral panel.',
+    answer:
+      'Open with name and purpose, state two relevant strengths with brief evidence, and close with a clear, memorable final line.',
   },
   {
     id: 3,
@@ -38,9 +40,10 @@ export const QUESTIONS: FlashcardQuestion[] = [
   {
     id: 6,
     difficulty: 'easy',
-    question: 'How long should a typical oral answer be?',
+    bonus: true,
+    question: '[Bonus] You have 60 seconds — explain a topic you know well to a beginner.',
     answer:
-      'Usually 30–90 seconds: long enough to be complete, short enough to stay focused and respect the examiner\'s time.',
+      'Define the topic in one sentence, give two simple supporting points, use one concrete example, and end with a one-line summary.',
   },
   {
     id: 7,
@@ -59,9 +62,10 @@ export const QUESTIONS: FlashcardQuestion[] = [
   {
     id: 9,
     difficulty: 'easy',
-    question: 'What is filler language? Give two examples.',
+    bonus: true,
+    question: '[Bonus] Recover smoothly after losing your train of thought mid-answer.',
     answer:
-      'Words or sounds used while thinking, such as "um," "like," or "you know," which can weaken clarity if overused.',
+      'Pause briefly, restate your main point, bridge with "the key idea is…," and continue from the last clear claim you made.',
   },
   {
     id: 10,
@@ -131,9 +135,10 @@ export const QUESTIONS: FlashcardQuestion[] = [
   {
     id: 19,
     difficulty: 'medium',
-    question: 'How can you use examples effectively in oral responses?',
+    bonus: true,
+    question: '[Bonus] Defend a position you disagree with for one minute (devil\'s advocate).',
     answer:
-      'Choose specific, relevant examples that directly support your claim and keep them brief to avoid losing focus.',
+      'State the opposing thesis fairly, support it with two credible reasons, avoid sarcasm, and acknowledge the strongest counterpoint at the end.',
   },
   {
     id: 20,
@@ -152,9 +157,10 @@ export const QUESTIONS: FlashcardQuestion[] = [
   {
     id: 22,
     difficulty: 'medium',
-    question: 'What is the role of transitions in spoken answers?',
+    bonus: true,
+    question: '[Bonus] Summarize a complex idea in exactly three sentences under time pressure.',
     answer:
-      'Transitions guide the listener through your logic, showing relationships such as cause, contrast, or sequence.',
+      'Sentence 1: core claim. Sentence 2: most important support or mechanism. Sentence 3: implication or takeaway — no new ideas in the closing line.',
   },
   {
     id: 23,

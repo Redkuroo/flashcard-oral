@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useVisited } from '../context/VisitedContext'
-import { getQuestionsByDifficulty } from '../lib/questions'
+import { getBonusQuestions, getQuestionsByDifficulty } from '../lib/questions'
 import type { Difficulty } from '../types'
 
 const stats: { key: Difficulty; label: string; colorClass: string }[] = [
@@ -12,6 +12,8 @@ const stats: { key: Difficulty; label: string; colorClass: string }[] = [
 export function AppHeader() {
   const { visitedIds } = useVisited()
   const questionsByDifficulty = useMemo(() => getQuestionsByDifficulty(), [])
+  const bonusQuestions = useMemo(() => getBonusQuestions(), [])
+  const bonusOpened = bonusQuestions.filter((q) => visitedIds.has(q.id)).length
 
   return (
     <header className="shrink-0 border-b border-border px-4 py-4 md:px-6">
@@ -36,6 +38,12 @@ export function AppHeader() {
               </p>
             )
           })}
+          <p className="tabular-nums">
+            <span className="font-semibold text-bonus">Bonus</span>
+            <span className="ml-1.5 text-text-muted">
+              {bonusOpened}/{bonusQuestions.length}
+            </span>
+          </p>
         </div>
       </div>
     </header>

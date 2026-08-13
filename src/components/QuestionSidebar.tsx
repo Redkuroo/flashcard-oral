@@ -87,6 +87,11 @@ export function QuestionSidebar({
 
                 const content = (
                   <>
+                    {question.bonus && (
+                      <span className="mr-1.5 text-[10px] font-semibold uppercase tracking-wider text-bonus">
+                        Bonus
+                      </span>
+                    )}
                     <span className={`font-semibold ${textClass}`}>
                       Q{question.id}
                     </span>

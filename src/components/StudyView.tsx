@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useVisited } from '../context/VisitedContext'
 import type { FlashcardQuestion } from '../types'
+import { BonusBadge } from './BonusBadge'
 import { DifficultyBadge } from './DifficultyBadge'
 
 interface StudyViewProps {
@@ -43,9 +44,12 @@ export function StudyView({
         <div className="bifold-stage w-full max-w-3xl">
           <div className="bifold bifold--full bifold--single rounded-lg bg-paper shadow-paper-lg">
             <div className="flex min-h-[420px] flex-col p-6 md:min-h-[520px] md:p-8">
-              <div className="mb-5 flex items-center justify-between gap-4">
+              <div className="mb-5 flex flex-wrap items-center gap-2">
                 <DifficultyBadge difficulty={question.difficulty} />
-                <span className="text-sm text-paper-subtle">Q{question.id}</span>
+                {question.bonus && <BonusBadge />}
+                <span className="ml-auto text-sm text-paper-subtle">
+                  Q{question.id}
+                </span>
               </div>
 
               <h1 className="font-heading text-xl font-medium leading-snug text-paper-text md:text-2xl">

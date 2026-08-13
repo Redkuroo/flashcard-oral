@@ -20,6 +20,7 @@ export function GridView({ questions, visitedIds }: GridViewProps) {
             <FlashcardTile
               displayNumber={question.id}
               visited={visitedIds.has(question.id)}
+              bonus={question.bonus}
             />
           </Link>
         ))}
