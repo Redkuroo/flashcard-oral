@@ -2,10 +2,13 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react'
+import { useQuestionSet } from './QuestionSetContext'
+import type { QuestionSetId } from '../types'
 
 interface VisitedContextValue {
   visitedIds: Set<number>
@@ -16,17 +19,66 @@ interface VisitedContextValue {
 
 const VisitedContext = createContext<VisitedContextValue | null>(null)
 
+function storageKey(setId: QuestionSetId, kind: 'visited' | 'answered') {
+  return `flashcard-oral-${kind}-${setId}`
+}
+
+function loadIdSet(setId: QuestionSetId, kind: 'visited' | 'answered'): Set<number> {
+  const stored = sessionStorage.getItem(storageKey(setId, kind))
+  if (!stored) return new Set()
+
+  try {
+    const parsed = JSON.parse(stored) as number[]
+    return new Set(parsed)
+  } catch {
+    sessionStorage.removeItem(storageKey(setId, kind))
+    return new Set()
+  }
+}
+
+function saveIdSet(
+  setId: QuestionSetId,
+  kind: 'visited' | 'answered',
+  ids: Set<number>,
+) {
+  sessionStorage.setItem(storageKey(setId, kind), JSON.stringify([...ids]))
+}
+
 export function VisitedProvider({ children }: { children: ReactNode }) {
-  const [visitedIds, setVisitedIds] = useState<Set<number>>(() => new Set())
-  const [answeredIds, setAnsweredIds] = useState<Set<number>>(() => new Set())
+  const { questionSetId } = useQuestionSet()
+  const [visitedIds, setVisitedIds] = useState<Set<number>>(() =>
+    loadIdSet(questionSetId, 'visited'),
+  )
+  const [answeredIds, setAnsweredIds] = useState<Set<number>>(() =>
+    loadIdSet(questionSetId, 'answered'),
+  )
 
-  const markVisited = useCallback((id: number) => {
-    setVisitedIds((prev) => new Set(prev).add(id))
-  }, [])
+  useEffect(() => {
+    setVisitedIds(loadIdSet(questionSetId, 'visited'))
+    setAnsweredIds(loadIdSet(questionSetId, 'answered'))
+  }, [questionSetId])
 
-  const markAnswered = useCallback((id: number) => {
-    setAnsweredIds((prev) => new Set(prev).add(id))
-  }, [])
+  const markVisited = useCallback(
+    (id: number) => {
+      setVisitedIds((prev) => {
+        const next = new Set(prev).add(id)
+        saveIdSet(questionSetId, 'visited', next)
+        return next
+      })
+    },
+    [questionSetId],
+  )
+
+  const markAnswered = useCallback(
+    (id: number) => {
+      setAnsweredIds((prev) => {
+        const next = new Set(prev).add(id)
+        saveIdSet(questionSetId, 'answered', next)
+        return next
+      })
+    },
+    [questionSetId],
+  )
 
   const value = useMemo(
     () => ({ visitedIds, answeredIds, markVisited, markAnswered }),

@@ -2,12 +2,13 @@ import { useEffect } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { StudyView } from '../components/StudyView'
+import { useQuestionSet } from '../context/QuestionSetContext'
 import { useVisited } from '../context/VisitedContext'
-import { getQuestionById, TOTAL_QUESTIONS } from '../lib/questions'
 
 export function StudyPage() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { getQuestionById, totalQuestions } = useQuestionSet()
   const { markVisited } = useVisited()
   const questionId = Number(id)
   const question = getQuestionById(questionId)
@@ -28,7 +29,7 @@ export function StudyPage() {
     <StudyView
       question={question}
       activeIndex={activeIndex}
-      total={TOTAL_QUESTIONS}
+      total={totalQuestions}
       onPrev={() => navigate(`/question/${questionId - 1}`)}
       onNext={() => navigate(`/question/${questionId + 1}`)}
       backTo={

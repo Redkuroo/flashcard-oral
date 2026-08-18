@@ -1,33 +1,10 @@
-import { QUESTIONS } from '../data/questions'
-import type { Difficulty, FlashcardQuestion } from '../types'
+import type { Difficulty, FlashcardQuestion, QuestionSetId } from '../types'
+import { groupRegularByDifficulty } from '../data/buildQuestionSet'
 import { shuffleArray } from './shuffle'
-
-export const TOTAL_QUESTIONS = QUESTIONS.length
-
-const LIST_ORDER_KEY = 'flashcard-oral-list-order-v4'
 
 export interface SidebarQuestionGroups {
   byDifficulty: Record<Difficulty, FlashcardQuestion[]>
   bonus: FlashcardQuestion[]
-}
-
-function isBonusQuestion(question: FlashcardQuestion): boolean {
-  return question.bonus === true
-}
-
-function buildRegularGroups(): Record<Difficulty, FlashcardQuestion[]> {
-  const groups: Record<Difficulty, FlashcardQuestion[]> = {
-    easy: [],
-    medium: [],
-    hard: [],
-  }
-
-  for (const question of QUESTIONS) {
-    if (isBonusQuestion(question)) continue
-    groups[question.difficulty].push(question)
-  }
-
-  return groups
 }
 
 interface ListOrder {
@@ -37,74 +14,92 @@ interface ListOrder {
   bonus: number[]
 }
 
-function orderByIds(ids: number[]): FlashcardQuestion[] {
-  const questionMap = new Map(QUESTIONS.map((q) => [q.id, q]))
-  return ids
-    .map((id) => questionMap.get(id))
-    .filter((q): q is FlashcardQuestion => q !== undefined)
+function listOrderKey(setId: QuestionSetId) {
+  return `flashcard-oral-list-order-${setId}`
 }
 
-function orderGroups(order: ListOrder): SidebarQuestionGroups {
-  return {
-    byDifficulty: {
-      easy: orderByIds(order.easy),
-      medium: orderByIds(order.medium),
-      hard: orderByIds(order.hard),
-    },
-    bonus: orderByIds(order.bonus),
+export function createQuestionHelpers(
+  questions: FlashcardQuestion[],
+  setId: QuestionSetId,
+) {
+  function buildRegularGroups() {
+    return groupRegularByDifficulty(questions)
   }
-}
 
-function createShuffledOrder(): ListOrder {
-  const groups = buildRegularGroups()
-  const bonus = getBonusQuestions()
-  const order: ListOrder = {
-    easy: shuffleArray(groups.easy.map((q) => q.id)),
-    medium: shuffleArray(groups.medium.map((q) => q.id)),
-    hard: shuffleArray(groups.hard.map((q) => q.id)),
-    bonus: shuffleArray(bonus.map((q) => q.id)),
+  function orderByIds(ids: number[]) {
+    const questionMap = new Map(questions.map((q) => [q.id, q]))
+    return ids
+      .map((id) => questionMap.get(id))
+      .filter((q): q is FlashcardQuestion => q !== undefined)
   }
-  sessionStorage.setItem(LIST_ORDER_KEY, JSON.stringify(order))
-  return order
-}
 
-function loadListOrder(): ListOrder {
-  const groups = buildRegularGroups()
-  const bonus = getBonusQuestions()
-  const stored = sessionStorage.getItem(LIST_ORDER_KEY)
-
-  if (stored) {
-    try {
-      const parsed = JSON.parse(stored) as ListOrder
-      const valid =
-        parsed.easy?.length === groups.easy.length &&
-        parsed.medium?.length === groups.medium.length &&
-        parsed.hard?.length === groups.hard.length &&
-        parsed.bonus?.length === bonus.length
-      if (valid) return parsed
-    } catch {
-      sessionStorage.removeItem(LIST_ORDER_KEY)
+  function orderGroups(order: ListOrder): SidebarQuestionGroups {
+    return {
+      byDifficulty: {
+        easy: orderByIds(order.easy),
+        medium: orderByIds(order.medium),
+        hard: orderByIds(order.hard),
+      },
+      bonus: orderByIds(order.bonus),
     }
   }
 
-  return createShuffledOrder()
-}
+  function createShuffledOrder(): ListOrder {
+    const groups = buildRegularGroups()
+    const bonus = getBonusQuestions()
+    const order: ListOrder = {
+      easy: shuffleArray(groups.easy.map((q) => q.id)),
+      medium: shuffleArray(groups.medium.map((q) => q.id)),
+      hard: shuffleArray(groups.hard.map((q) => q.id)),
+      bonus: shuffleArray(bonus.map((q) => q.id)),
+    }
+    sessionStorage.setItem(listOrderKey(setId), JSON.stringify(order))
+    return order
+  }
 
-export function getQuestionById(id: number): FlashcardQuestion | undefined {
-  return QUESTIONS.find((q) => q.id === id)
-}
+  function loadListOrder(): ListOrder {
+    const groups = buildRegularGroups()
+    const bonus = getBonusQuestions()
+    const stored = sessionStorage.getItem(listOrderKey(setId))
 
-export function getQuestionsByDifficulty(): Record<
-  Difficulty,
-  FlashcardQuestion[]
-> {
-  return buildRegularGroups()
-}
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored) as ListOrder
+        const valid =
+          parsed.easy?.length === groups.easy.length &&
+          parsed.medium?.length === groups.medium.length &&
+          parsed.hard?.length === groups.hard.length &&
+          parsed.bonus?.length === bonus.length
+        if (valid) return parsed
+      } catch {
+        sessionStorage.removeItem(listOrderKey(setId))
+      }
+    }
 
-export function getShuffledSidebarQuestions(): SidebarQuestionGroups {
-  return orderGroups(loadListOrder())
-}
+    return createShuffledOrder()
+  }
 
-export function getBonusQuestions(): FlashcardQuestion[] {
-  return QUESTIONS.filter((q) => q.bonus)
+  function getQuestionById(id: number) {
+    return questions.find((q) => q.id === id)
+  }
+
+  function getQuestionsByDifficulty() {
+    return buildRegularGroups()
+  }
+
+  function getShuffledSidebarQuestions() {
+    return orderGroups(loadListOrder())
+  }
+
+  function getBonusQuestions() {
+    return questions.filter((q) => q.bonus)
+  }
+
+  return {
+    totalQuestions: questions.length,
+    getQuestionById,
+    getQuestionsByDifficulty,
+    getShuffledSidebarQuestions,
+    getBonusQuestions,
+  }
 }

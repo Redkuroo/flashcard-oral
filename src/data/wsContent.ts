@@ -1,6 +1,6 @@
-import type { FlashcardQuestion } from '../types'
+import type { QuestionContent, SlotAssignment } from './buildQuestionSet'
 
-const easyContent = [
+export const wsEasyContent: QuestionContent[] = [
   {
     question:
       'What is backend development, and how does it differ from frontend development?',
@@ -104,7 +104,7 @@ const easyContent = [
   },
 ]
 
-const mediumContent = [
+export const wsMediumContent: QuestionContent[] = [
   {
     question:
       'What is the main difference between the GET and POST methods when submitting sensitive form data?',
@@ -166,7 +166,7 @@ const mediumContent = [
   },
 ]
 
-const hardContent = [
+export const wsHardContent: QuestionContent[] = [
   {
     question:
       'Walk through the conceptual step-by-step process of what happens on the backend from the moment a user clicks "Log In" to when they view their private dashboard.',
@@ -199,132 +199,8 @@ const hardContent = [
   },
 ]
 
-const easySlots = [
-  34, 5, 40, 12, 28, 41, 21, 31, 42, 25, 1, 20, 36, 3, 27, 11, 8, 15, 29,
-  32,
-]
-const mediumSlots = [39, 30, 24, 4, 23, 16, 18, 38, 37, 13]
-const hardSlots = [35, 14, 26, 7, 43]
-
-const bonusCards: Record<
-  number,
-  Pick<FlashcardQuestion, 'difficulty' | 'question' | 'answer' | 'bonus'>
-> = {
-  2: {
-    difficulty: 'easy',
-    bonus: true,
-    question: 'You are fucking lucky!',
-    answer: '',
-  },
-  6: {
-    difficulty: 'easy',
-    bonus: true,
-    question:
-      'The oral gods took mercy on your worthless soul. Swallow your relief and drag your useless ass out of here.',
-    answer: '',
-  },
-  9: {
-    difficulty: 'easy',
-    bonus: true,
-    question:
-      'Zero questions asked, which is fantastic considering you didn\'t have a single intelligent answer ready. Take the free pass and shut up.',
-    answer: '',
-  },
-  10: {
-    difficulty: 'easy',
-    bonus: true,
-    question:
-      'Lucky draw! Not like your lazy ass actually prepped for this anyway.',
-    answer: '',
-  },
-  17: {
-    difficulty: 'medium',
-    bonus: true,
-    question:
-      'the universe took one look at your pathetic face and took pity. No oral for you today, dodge artist.',
-    answer: '',
-  },
-  19: {
-    difficulty: 'medium',
-    bonus: true,
-    question:
-      'Thickest plot armor in history. How a side-character like you survived this is a medical anomaly. Get out of here and touch grass.',
-    answer: '',
-  },
-  22: {
-    difficulty: 'medium',
-    bonus: true,
-    question:
-      'Certified horseshoe-up-the-ass bastard. No oral today—now scramble before someone notices the mistake and calls you back up.',
-    answer: '',
-  },
-  33: {
-    difficulty: 'hard',
-    bonus: true,
-    question:
-      'You just glitched the entire matrix, you lucky bastard. God clearly plays favorites, and it makes zero sense that it\'s you.',
-    answer: '',
-  },
-  44: {
-    difficulty: 'hard',
-    bonus: true,
-    question:
-      'Statistically, your dumb ass should have been utterly destroyed. Go celebrate your totally unearned, mathematically offensive miracle.',
-    answer: '',
-  },
-  45: {
-    difficulty: 'hard',
-    bonus: true,
-    question:
-      'so you chooses the Last card and your talentless ass pulls it off again? Absolutely infuriating. Piss off and go enjoy your win, you bastard.',
-    answer: '',
-  },
+export const wsSlots: SlotAssignment = {
+  easy: [34, 5, 40, 12, 28, 41, 21, 31, 42, 25, 1, 20, 36, 3, 27, 11, 8, 15, 29, 32],
+  medium: [39, 30, 24, 4, 23, 16, 18, 38, 37, 13],
+  hard: [35, 14, 26, 7, 43],
 }
-
-function buildQuestionMap(): Map<number, FlashcardQuestion> {
-  const map = new Map<number, FlashcardQuestion>()
-
-  easySlots.forEach((id, index) => {
-    map.set(id, {
-      id,
-      difficulty: 'easy',
-      ...easyContent[index],
-    })
-  })
-
-  mediumSlots.forEach((id, index) => {
-    map.set(id, {
-      id,
-      difficulty: 'medium',
-      ...mediumContent[index],
-    })
-  })
-
-  hardSlots.forEach((id, index) => {
-    map.set(id, {
-      id,
-      difficulty: 'hard',
-      ...hardContent[index],
-    })
-  })
-
-  Object.entries(bonusCards).forEach(([id, card]) => {
-    map.set(Number(id), { id: Number(id), ...card })
-  })
-
-  return map
-}
-
-const questionMap = buildQuestionMap()
-
-export const QUESTIONS: FlashcardQuestion[] = Array.from(
-  { length: 45 },
-  (_, index) => {
-    const id = index + 1
-    const question = questionMap.get(id)
-    if (!question) {
-      throw new Error(`Missing flashcard definition for id ${id}`)
-    }
-    return question
-  },
-)

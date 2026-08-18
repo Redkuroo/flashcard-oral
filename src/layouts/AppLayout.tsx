@@ -1,12 +1,12 @@
 import { Outlet, useParams } from 'react-router-dom'
 import { AppHeader } from '../components/AppHeader'
 import { QuestionSidebar } from '../components/QuestionSidebar'
-import { getShuffledSidebarQuestions } from '../lib/questions'
+import { useQuestionSet } from '../context/QuestionSetContext'
 
 export function AppLayout() {
   const { id } = useParams()
   const activeQuestionId = id ? Number(id) : null
-  const sidebarQuestions = getShuffledSidebarQuestions()
+  const { sidebarQuestions } = useQuestionSet()
 
   return (
     <div className="flex min-h-svh flex-col bg-bg">
